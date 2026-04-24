@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>word connect</title>
+    <style>
+        body,
+        html {
+            margin: 0;
+            padding: 0;
+            height: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: sans-serif;
+            background-repeat: no-repeat;
+            background-size: cover;
+            background-position: center center;
+            background-attachment: fixed;
+            background-image: url('brown black.jpg');
+        }
+
+        img {
+            border-radius: 30px;
+            height: 80vh;
+            width: 80%;
+        }
+
+        .game-container {
+            position: relative;
+            width: 100%;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        .main-bg {
+            width: 100%;
+            display: block;
+        }
+
+
+        .play-btn {
+            position: absolute;
+            bottom: 15%;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: #5d341e;
+            color: rgb(251, 236, 207);
+            padding: 15px 45px;
+            border: none;
+            border-radius: 30px;
+            cursor: pointer;
+            font-size: larger;
+            font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+            z-index: 10;
+        }
+
+        .play-btn:hover {
+
+            background-color: #462716;
+            color: rgb(228, 216, 193);
+
+        }
+
+        @media (max-width: 600px) {
+            .play-btn {
+                padding: 10px 20px;
+
+                font-size: 16px;
+
+                bottom: 16%;
+
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <audio id="popSound" src="slodkabonanza-pop-sound-effect-197846 (1).mp3"></audio>
+
+    <div class="game-container">
+        <img src="again.jpeg" class="main-bg" alt="Game Background">
+        <button id="playBtn" class="play-btn">click to play</button>
+    </div>
+
+    <script>
+        document.getElementById('playBtn').addEventListener('click', function () {
+            let sound = document.getElementById('popSound');
+            sound.currentTime = 0;
+            sound.play().then(() => {
+                console.log("Sound started!");
+            }).catch(error => {
+                console.log("Playback failed:", error);
+            });
+
+            setTimeout(function () {
+                window.location.href = 'game.html';
+            }, 300);
+        });
+    </script>
+
+</body>
+
+</html>

@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Word Connect Mania</title>
+    <link href="https://fonts.googleapis.com/css2?family=Luckiest+Guy&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <audio id="click-sound" src="soundreality-sound-of-mouse-click-478759.mp3"></audio>
+
+    <div id="game-container">
+        <div id="main-game-content">
+            <div id="status-bar">
+                <div class="coin-display">
+                    <img src="pngtree-gold-coin-with-dollar-sign-png-image_14148644.png" alt="coin">
+                    <span id="coins-count">0</span>
+                </div>
+                <div class="level-display">Level: <span id="level-num">1</span></div>
+            </div>
+
+            <div id="found-words-list">
+                <div id="words-container"></div>
+            </div>
+
+            <div id="word-target-area"></div>
+
+            <div id="input-area">
+                <svg id="swipe-line-svg">
+                    <path id="swipe-line-path" d="" />
+                </svg>
+                <div id="letter-circle"></div>
+            </div>
+        </div>
+
+        <div id="nav-buttons-container" class="overlay">
+            <div class="overlay-card">
+                <h2>Level Complete!</h2>
+                <button class="nav-btn" onclick="goBackLevel()">Back</button>
+                <button class="nav-btn" onclick="nextLevel()">Next</button>
+            </div>
+        </div>
+
+        <div id="final-win-screen" class="overlay">
+            <div class="overlay-card">
+                <h2>🏆 Champion!</h2>
+                <p>All levels cleared!</p>
+                <button class="nav-btn" onclick="resetGame()">Restart</button>
+            </div>
+        </div>
+    </div>
+
+    <audio id="drag-sound" src="freesound_community-clean-fast-swooshaiff-14784.mp3"></audio>
+    <audio id="success-sound" src="homemade_sfx-coin-drops-and-spins-272429.mp3"></audio>
+    <audio id="wrong-sound" src="freesound_community-wrong-47985.mp3"></audio>
+
+    <script src="jawa.js"></script>
+</body>
+
+</html>
